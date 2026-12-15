@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luz Ros — Concepto D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* PALETA — base 1:1 del PDF de la autora (Instagram plantillas): wine #5E2428, blush #EDE2E1, powder #DAE5ED, ivory #F1EDE4, paper #FAF9F5.
+   Derivados (no están en el PDF): muted/input/line = tonos del wine; rose/roseL = acento cursiva; #3E5E9C = mariposa azul del blog. */
+:root{--bg:#FAF9F5;--ivory:#F1EDE4;--blush:#EDE2E1;--powder:#DAE5ED;--wine:#5E2428;--muted:#7A5153;--rose:#A8645F;--roseL:#E8B4AE;--onw:#F5EFE6;--line:#D9CCC6;--input:#9C807D;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--wine);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1}
+.it{font-style:italic}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+a{color:inherit}
+/* buttons with offset outline */
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:15px 30px;font:500 15px/1.25 Inter;letter-spacing:.02em;text-decoration:none;border:0;cursor:pointer;transition:transform .35s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;border:1px solid currentColor;transform:translate(5px,5px);transition:transform .35s var(--ease);pointer-events:none}
+.btn:hover::after{transform:none}
+.btn.p{background:var(--wine);color:var(--onw)}.btn.p::after{border-color:var(--wine)}
+.btn.s{background:var(--blush);color:var(--wine)}.btn.s::after{display:none}
+.btn.i{background:var(--onw);color:var(--wine)}.btn.i::after{border-color:var(--onw)}
+.link{font-weight:500;font-size:15px;text-underline-offset:4px}
+/* header */
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:112px;border-bottom:1px solid var(--line)}
+header nav{display:flex;gap:32px;font-size:15px;color:var(--muted)}
+header nav b{color:var(--wine);font-weight:500}
+header .logo{font-size:40px}
+header .r{justify-content:flex-end;align-items:center}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;padding:110px 0 120px;align-items:center}
+.hero h1{font-size:148px;line-height:.9;letter-spacing:-.02em;margin:22px 0 30px}
+.hero .lead{font-size:36px;color:var(--rose)}
+.hero p{max-width:470px;font-size:19px;color:var(--muted)}
+.actions{display:flex;gap:36px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.archwrap{position:relative;width:480px;height:650px;justify-self:end;margin-right:20px}
+.arch-o{position:absolute;inset:0;border:1px solid var(--wine);border-radius:240px 240px 0 0}
+.arch{position:absolute;inset:20px;border-radius:220px 220px 0 0;overflow:hidden}
+.arch img{width:100%;height:100%;object-fit:cover}
+.cover{position:absolute;width:236px;filter:drop-shadow(0 18px 30px rgba(94,36,40,.25));transition:transform .5s var(--ease)}
+.plate{position:absolute;width:236px;height:330px;background:var(--blush)}
+.hero .plate{left:-84px;bottom:-56px}.hero .cover{left:-100px;bottom:-40px}
+.hero .lily{position:absolute;right:-90px;bottom:-30px;width:170px}
+
+/* blog-elements: blobs, rings, one-line butterfly, poppy, blossom */
+.blob{position:absolute;z-index:0;pointer-events:none}
+.rings{position:absolute;pointer-events:none;border-radius:50%;
+ background:radial-gradient(circle,transparent 0 33%,#fff 33.2% 33.6%,transparent 33.8% 46%,#fff 46.2% 46.6%,transparent 46.8% 59%,#fff 59.2% 59.6%,transparent 59.8% 72%,#fff 72.2% 72.6%,transparent 72.8%),var(--powder)}
+.hero .rings{width:470px;height:470px;right:-120px;top:40px;z-index:-1}
+.hero .archwrap{z-index:1}.hero{position:relative;isolation:isolate}
+section.motto{background:linear-gradient(rgba(94,36,40,.74),rgba(94,36,40,.84)),url(img/lr-photo-playa.jpg) center 55%/cover}
+.motto .ring2{position:absolute;width:560px;height:560px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,transparent 0 40%,rgba(245,239,230,.14) 40.2% 40.5%,transparent 40.7% 55%,rgba(245,239,230,.12) 55.2% 55.5%,transparent 55.7% 70%,rgba(245,239,230,.1) 70.2% 70.5%,transparent 70.7%)}
+.news .w{position:relative}.news h2,.news p,.news form{position:relative;z-index:2}
+.news .fly1{position:absolute;right:120px;top:-40px;width:230px;color:#3E5E9C;z-index:1}
+.news .blobwrap{position:absolute;right:90px;top:-30px;width:300px;height:300px}
+.reviews{position:relative}.reviews .blossom{position:absolute;left:40px;bottom:24px;width:200px;color:var(--wine);opacity:.95}
+.contact .poppy{width:170px;color:var(--rose);margin-top:30px}
+.about .blobwrap{position:absolute;left:-60px;top:60px;width:620px;height:600px;z-index:-1}
+.about .archwrap{isolation:auto}.about{position:relative;isolation:isolate}
+[data-speed]{will-change:translate}
+.fly1-float{animation:float 6s var(--ease) infinite}
+
+/* ===== COMPONENT: sticky header ===== */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(250,249,245,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .35s var(--ease)}
+.hdr header{border-bottom:0;height:88px;transition:height .35s var(--ease)}
+.hdr header .logo{transition:font-size .35s var(--ease)}
+.hdr.compact{box-shadow:0 6px 24px rgba(94,36,40,.06)}
+.hdr.compact header{height:64px}.hdr.compact header .logo{font-size:32px}
+header nav a{text-decoration:none;cursor:pointer}header nav a:hover{color:var(--wine)}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--wine);cursor:pointer}
+.mnav{display:none}
+/* ===== COMPONENT: hero book slider ===== */
+.hero .slide-txt,.hero .cover,.hero .plate{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.hero.swap .slide-txt{opacity:0;transform:translateY(10px)}
+.hero.swap .cover{opacity:0;transform:translateY(16px) rotate(-2deg)}
+.hero.swap .plate{opacity:.4}
+.hero h1.m{font-size:96px;line-height:.95}
+.hero .btn.p .pr{display:inline-block;transition:opacity .4s var(--ease)}
+.hero.swap .btn.p .pr{opacity:0}
+.dots{display:flex;gap:10px;margin-top:38px}
+.dots button{width:44px;height:24px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.dots button::before,.dots button i{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--line)}
+.dots button i{background:var(--wine);transform-origin:left;transform:scaleX(0)}
+.dots button.on i{transform:scaleX(1)}
+.js .dots button.on.run i{transform:scaleX(0);animation:fill var(--t) linear forwards}
+.dots.paused button.on.run i{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+/* ===== COMPONENT: reviews slider ===== */
+.stack{height:auto!important;min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.stack .card.c2,.stack .card.c3{top:30px;height:calc(100% - 120px)}
+.card.front{position:relative;left:40px;top:0;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.card.front.out{opacity:0;transform:translateX(-14px)}
+.card .rt{font-size:30px;line-height:1.15;margin:12px 0 10px}
+.card .rb{font-size:16px;line-height:1.65;color:var(--muted)}
+.card .rb p{margin:0 0 10px;font:16px/1.65 Inter,system-ui,sans-serif;color:var(--muted)}
+.card.front{width:640px}.stack .card.c2,.stack .card.c3{width:600px}
+.card .rb.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.card .more{background:none;border:0;padding:0;margin:4px 0 14px;font:500 14px Inter;color:var(--wine);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.card .who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card .who b{font-weight:500;font-size:15px}.card .who span{font-size:13px;color:var(--muted)}
+.ctrl{position:relative!important;left:40px!important;bottom:auto!important;margin-top:36px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--wine);background:none;color:var(--wine);cursor:pointer;font-size:16px;transition:background .3s var(--ease),color .3s var(--ease)}
+.ctrl button:hover,.ctrl button.f{background:var(--wine);color:var(--onw)}
+.ctrl .bar{width:120px;height:2px;background:var(--line);position:relative;overflow:hidden}
+.ctrl .bar i{position:absolute;inset:0;background:var(--wine);transform-origin:left;transform:scaleX(0)}
+.js .ctrl .bar i.run{animation:fill var(--t) linear forwards}
+.ctrl.paused .bar i{animation-play-state:paused}
+/* ===== COMPONENT: press marquee ===== */
+.press{overflow:hidden}
+.marquee{position:relative;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;width:max-content;align-items:center}
+.marquee ul{display:flex;align-items:center;gap:64px;padding:0 32px;list-style:none;margin:0}
+.marquee li{height:60px;display:flex;align-items:center}
+.marquee img{width:auto;max-width:none;opacity:.85;transition:opacity .3s var(--ease)}
+.marquee img:hover{opacity:1}
+/* ===== COMPONENT: footer logo ===== */
+footer .flogo{height:60px;width:auto}
+/* facts */
+.facts{background:var(--powder)}
+.facts .w{display:grid;grid-template-columns:repeat(4,1fr);padding:34px 24px}
+.facts div{padding-left:32px;border-left:1px solid #B9C6D1}.facts div:first-child{padding-left:0;border:0}
+.facts .serif{font-size:40px}.facts span{font-size:14px;color:var(--muted)}
+/* intro */
+.intro{padding:120px 0;text-align:center}
+.intro p{font-size:48px;line-height:1.2;max-width:960px;margin:auto}
+/* books */
+.books{padding:40px 0 80px}
+.books h2,.center{text-align:center}
+.books h2{font-size:96px}
+.books .sub{margin:18px 0 60px;color:var(--muted);font-size:18px}
+.book{scroll-margin-top:90px;display:grid;grid-template-columns:400px 1fr;gap:80px;align-items:center;border-top:1px solid var(--line);padding:70px 80px}
+.book.rev{grid-template-columns:1fr 400px}.book.rev .bk{order:2}
+.bk{position:relative;height:420px}
+.bk .plate{left:96px;top:46px;height:360px;width:236px}
+.bk .cover{left:70px;top:20px}
+.bk .motif{position:absolute;right:-30px;bottom:0;width:120px}
+.book:hover .cover{transform:translateY(-10px) rotate(-2deg)}
+.book h3{font-size:60px;margin:14px 0 18px}
+.book p{max-width:520px;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:10px;margin:26px 0 6px}.price .serif{font-size:40px}
+.toggle{display:inline-flex;border:1px solid var(--wine);margin:26px 0 6px;font-size:14px;font-weight:500}
+.toggle span{padding:10px 18px}.toggle .on{background:var(--wine);color:var(--onw)}
+/* reviews */
+.reviews{background:var(--blush);padding:120px 0;overflow:hidden}
+.reviews .w{display:grid;grid-template-columns:420px 1fr;gap:60px;align-items:center}
+.reviews h2{font-size:72px;line-height:.95}
+.stack{position:relative;height:420px}
+.card{position:absolute;left:40px;top:20px;width:560px;background:#fff;border-radius:24px;padding:44px 48px;box-shadow:0 12px 40px rgba(94,36,40,.10)}
+.card .q{font-size:72px;line-height:.6;color:var(--rose)}
+.card p{font-size:34px;line-height:1.2;margin:14px 0 18px}
+.card small{font-size:14px;font-weight:500;color:var(--muted)}
+.card.c2{transform:translate(70px,-10px) rotate(4deg)}.card.c3{transform:translate(130px,-6px) rotate(-5deg)}
+.card.c2>*,.card.c3>*{visibility:hidden}.card{min-height:240px}.card.c2{background:#FBF7F6}.card.c3{background:#F6EEED}
+.ctrl{position:absolute;left:40px;bottom:0;display:flex;gap:14px;align-items:center;color:var(--muted);font-size:14px}
+.ctrl i{width:44px;height:44px;border-radius:50%;border:1px solid var(--wine);display:grid;place-items:center;font-style:normal}
+.ctrl i.f{background:var(--wine);color:var(--onw)}
+/* about */
+.about{display:grid;grid-template-columns:560px 1fr;gap:60px;align-items:center;padding:110px 0}
+.about .archwrap{justify-self:start;width:500px;height:640px}
+.about .flower{position:absolute;right:-70px;bottom:-30px;width:170px;color:var(--rose)}
+.about h2{font-size:120px;letter-spacing:-.02em;margin:6px 0 24px}
+.about p{max-width:540px;margin-bottom:16px}
+.sign{font-size:52px;color:var(--rose);margin:8px 0 22px}
+/* motto */
+.motto{background:var(--wine);color:var(--onw);text-align:center;padding:80px 0 70px;position:relative;overflow:hidden}
+.motto .serif{font-size:180px;line-height:.95;letter-spacing:-.03em}
+.motto .it{color:var(--roseL)}
+.motto p{margin-top:40px}
+.motto .dec{position:absolute;top:150px;width:220px;opacity:.35;color:var(--onw)}
+/* blog */
+.blog{padding:110px 0}
+.blog .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.blog h2{font-size:80px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.posts img{aspect-ratio:8/5;object-fit:cover;border-radius:16px;margin-bottom:16px;transition:transform .5s var(--ease)}
+.posts a:hover img{transform:scale(1.02)}
+.posts h3{font-size:30px;line-height:1.15;margin:8px 0 14px}
+.posts a{text-decoration:none}
+/* press */
+.press{background:var(--ivory);padding:70px 0;text-align:center}
+.press h2{font-size:52px;margin-bottom:34px}
+.logos{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;font:500 18px Inter;color:var(--muted);letter-spacing:.04em}
+/* newsletter */
+.news{background:var(--powder);padding:100px 0;position:relative;overflow:hidden}
+.news h2{font-size:80px}
+.news p{max-width:520px;color:var(--muted);margin:14px 0 30px}
+.news form{display:flex;gap:16px;flex-wrap:wrap}
+.news input{width:360px;height:52px;border:1px solid var(--input);background:#fff;padding:0 20px;font:16px Inter;color:var(--wine)}
+.news .fly{position:absolute;right:140px;top:60px;width:190px}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 540px;gap:60px;padding:110px 0}
+.contact h2{font-size:104px;line-height:.92;letter-spacing:-.02em;margin-top:14px}
+.contact .rain{width:220px;margin:60px 0 0 30px}
+.field{display:block;margin-bottom:26px;font-size:14px;font-weight:500}
+.field span{display:block;height:44px;border-bottom:1px solid var(--input)}
+.field.big span{height:120px}
+.chk{display:flex;gap:12px;align-items:center;margin-bottom:26px;font-size:15px}
+.chk i{width:20px;height:20px;border:1px solid var(--input);background:#fff}
+.legal{font-size:13px;color:var(--muted);margin:26px 0}
+.soc{display:flex;gap:8px}.soc i{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:500 13px Inter;font-style:normal}
+footer{background:var(--wine);color:var(--onw)}
+footer .w{display:flex;justify-content:space-between;align-items:center;height:140px;font-size:14px}
+footer .serif{font-size:34px}footer nav{display:flex;gap:28px}
+/* motion: one curve, only when allowed */
+@media (prefers-reduced-motion:no-preference){
+ .js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+ .js .rv.in{opacity:1;transform:none}
+ .js .draw path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s var(--ease)}
+ .js .draw.in path{stroke-dashoffset:0}
+ .fly-w{animation:flap 3.2s var(--ease) infinite;transform-origin:50% 50%}
+ @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-3deg)}}
+
+ .js .marquee .track{animation:marq 60s linear infinite}
+ .marquee:hover .track{animation-play-state:paused}
+ @keyframes marq{to{transform:translateX(-50%)}}
+ @keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
+ .js .word{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+ .js .in .word{opacity:1;transform:none}.js .in .word:nth-child(2){transition-delay:.25s}.js .in .word:nth-child(3){transition-delay:.5s}
+}
+/* mobile */
+@media (max-width:760px){
+ header{grid-template-columns:1fr auto;height:72px;padding:0 20px}header nav.l{display:none}header .logo{font-size:30px}header nav.r a{display:none}
+ .hero{grid-template-columns:1fr;padding:40px 0 90px;gap:70px}.hero h1{font-size:72px}.hero .lead{font-size:26px}
+ .archwrap{width:300px!important;height:410px!important;justify-self:center!important;margin:0}
+ .hero .cover,.hero .plate{width:150px;height:auto}.hero .plate{height:210px;left:-30px;bottom:-40px}.hero .cover{left:-40px;bottom:-30px}.hero .lily{width:110px;right:-40px}
+ .facts .w{grid-template-columns:1fr 1fr;gap:20px}.facts div:nth-child(3){padding-left:0;border:0}
+ .intro{padding:70px 0}.intro p{font-size:30px}
+ .books h2{font-size:60px}.book,.book.rev{grid-template-columns:1fr;padding:40px 0;gap:30px}.book.rev .bk{order:0}.bk{height:400px}.bk .plate{left:30%}.bk .cover{left:calc(30% - 26px)}.book h3{font-size:42px}
+ .reviews{padding:70px 0}.reviews .w{grid-template-columns:1fr}.reviews h2{font-size:52px}.stack{height:440px}.card{left:0;width:calc(100% - 30px);padding:30px}.card p{font-size:26px}.card.c2{transform:translate(14px,-8px) rotate(3deg)}.card.c3{transform:translate(26px,-4px) rotate(-4deg)}.ctrl{left:0}
+ .about{grid-template-columns:1fr;padding:70px 0}.about .archwrap{justify-self:center!important}.about h2{font-size:80px}.about .flower{width:110px;right:-30px}
+ .motto .serif{font-size:84px}.motto .dec{width:110px;top:auto;bottom:20px}
+ .blog .head{display:block}.blog h2{font-size:56px}.posts{grid-template-columns:1fr}
+ .news h2{font-size:52px}.news input{width:100%}.news .fly{width:110px;right:10px;top:20px}
+ .contact{grid-template-columns:1fr}.contact h2{font-size:64px}.contact .rain{width:140px;margin-top:30px}
+ footer .w{flex-direction:column;justify-content:center;gap:14px;height:auto;padding:40px 24px}footer nav{flex-wrap:wrap;justify-content:center;gap:14px}
+ .hero .rings{width:300px;height:300px;right:-120px;top:auto;bottom:260px}.news .fly1{width:100px;right:0;top:-90px}.news .blobwrap{width:130px;height:130px;right:-10px;top:-86px}.reviews .blossom{width:130px;left:auto;right:-20px;bottom:-20px}.about .blobwrap{left:-40px;top:40px;width:420px;height:440px}.motto .ring2{width:340px;height:340px}
+ .hdr header{height:68px}.hdr.compact header{height:58px}.burger{display:block}header nav.r span{display:inline}
+ .mnav.open{display:flex;flex-direction:column;gap:4px;padding:8px 22px 20px;border-top:1px solid var(--line)}.mnav a{padding:10px 0;font-size:17px;text-decoration:none}
+ .hero h1.m{font-size:52px}
+ .card.front,.stack .card.c2,.stack .card.c3{width:calc(100% - 24px)}.card.front{left:0}.ctrl{left:0!important}.card .rt{font-size:24px}
+ .marquee ul{gap:40px}.marquee li{height:48px}.marquee img{transform:scale(.8)}
+ .w,.book{padding-left:22px!important;padding-right:22px!important}.books.w{padding:0 22px!important}.book{padding-left:0!important;padding-right:0!important}
+}
+@media (prefers-reduced-motion:reduce){.marquee .track{flex-wrap:wrap;width:auto;justify-content:center}.marquee ul+ul{display:none}.marquee ul{flex-wrap:wrap;justify-content:center;row-gap:20px}}
+</style>
+<script id="content">
+/* =====================================================================
+   CONTENIDO (lo que en WordPress vendrá del panel: Productos, Reseñas, Prensa)
+   Cambiar aquí = cambia la página. Ningún texto está "cosido" al diseño.
+   ===================================================================== */
+window.LR={
+ heroInterval:7000,      // ms entre libros en el hero
+ reviewInterval:10000,   // ms entre reseñas
+ parallax:0.0125,         // desplazamiento máx. del parallax = 1,25 % del ancho/alto de la ventana (capa con speed ±1)
+ books:[
+ {
+  "id": "flores",
+  "lead": "La nueva novela de Luz Ros",
+  "title": "Flores<br>de escoria",
+  "size": "xl",
+  "text": "Magia, ficción y realidad se juntan para contarte la historia de dos mundos que se unirán en un solo momento para dar paso al destino.",
+  "price": "18,00 €",
+  "cover": "img/lr-cover-flores.png",
+  "plate": "var(--blush)"
+ },
+ {
+  "id": "criatura",
+  "lead": "Novela",
+  "title": "La historia de una<br>criatura de la lluvia",
+  "size": "m",
+  "text": "¿Qué es una criatura de la lluvia? Una vez conoces algo sobre ella, ya es imposible olvidarla: solo quieres saber más.",
+  "price": "13,50 €",
+  "cover": "img/lr-cover-lluvia.png",
+  "plate": "var(--powder)"
+ },
+ {
+  "id": "mariposa",
+  "lead": "Desarrollo personal",
+  "title": "Mariposa<br>azul",
+  "size": "xl",
+  "text": "Aletear, revolotear y volar para conocerte, empoderarte, descubrir tu meta verdadera, liberarte de lo que te frena y crear una nueva realidad.",
+  "price": "14,90 €",
+  "cover": "img/lr-cover-mariposa.png",
+  "plate": "var(--ivory)"
+ }
+],
+ reviews:[{"title": "Magnífica.", "text": ["Una historia refrescante, ingeniosa y con expectación continua. Me ha encantado."], "name": "Mari Carmen Roig", "src": "Opinión en Amazon"}, {"title": "Precioso.", "text": ["Es una tremenda llamada a los sentimientos y los deseos que mueven a cada persona."], "name": "María Palazón", "src": "Opinión en planetadelibros.com"}, {"title": "Una prosa muy elegante.", "text": ["Me ha gustado como escribe la autora y me encantado la historia, los personajes y el feminismo bien entendido. Ha sido un placer leer esta novela, en muy pocos días."], "name": "Vicent S.", "src": "Opinión en Amazon"}, {"title": "", "text": ["La historia describe todos los sentimientos del mundo y hace que el lector se identifique con ellos.", "Leerlo ha sido un encuentro con la esperanza y la valentía."], "name": "Loles Verdés", "src": "Opinión de planetadelibros.com"}, {"title": "", "text": ["«Felicidades, me encanta la forma en la que escribes. Me ayudan tus palabras y por una extraña razón siento algo especial cada vez que leo tus artículos, eres muy buena en eso»"], "name": "O&S Crochet", "src": ""}, {"title": "", "text": ["«Ooooh Luz, cada artícle és per a mí com una injecció de motivació, superació i per supost d’aprenentatge»", "«Ooooh Luz, cada artículo es para mí como una inyección de motivación, superación y por supuesto de aprendizaje»"], "name": "Wiki", "src": ""}, {"title": "", "text": ["«La autora de esta gran novela, Luz Ros, fue premonitora de la pandemia que asoló el mundo entero tres años después de escribir, en 2017, el primer borrador del relato que acabó siendo la espectacular novela de la autora, recientemente publicada: FLORES DE ESCORIA.", "Tuve el privilegio de leer ese primer boceto y de valorarlo, de ver su potencial, metidos ya de lleno en 2020, en la pandemia preconizada por Luz.", "Me encantó, vislumbré su valía y le dije a la autora:", "—Más. Queremos una historia más amplia.", "A ese primer boceto de 15 páginas, le siguió un año y medio más tarde, un trabajo de 100 páginas. Me fascinó. Le dije:", "—Luz, me parece un magnífico guión, desarróllalo. Más, queremos la historia completa.", "Finalmente, esa historia completa de 250 páginas vio la luz, poniendo de manifiesto que, en un mundo asolado por la iniquidad, toda encrucijada de pasiones desemboca en una cascada de historias cruzadas de seres humanos, consecuentemente de poesía, dándole de nuevo sentido a la vida.", "Desde la memoria, sigues morando dentro de mí, de todos, convirtiendo esa desolación que nos aniquila en una simbiosis de amor que se propaga imparable por todo el orbe, pregonando ante todos que la “SUPERVIVENCIA” no es el final, solo el comienzo de una interminable novela de historias de amor.", "Recomiendo encarecidamente la lectura de FLORES DE ESCORIA, de la prestigiosa autora Luz ROS.»"], "name": "Ángel JUÁREZ ABEJARO. Abogado y escritor.", "src": "@juarezabejaro"}, {"title": "Este libro me ha dado una gran lección…", "text": ["Como lectora: no dejes nunca una historia a medias, dale una oportunidad, quizás te sorprenda.", "La misma “rareza” que lo caracteriza es lo que te hace estar pegada a la pantalla para saber cómo va a evolucionar.", "La narración es… especial. Hay múltiples puntos de vista. No recuerdo haber leído un libro con tantos narradores, pero es parte del atractivo de la novela.", "Parte del encanto de esta novela es que cada lector hace suya la historia.", "La forma de escribir de Luz Ros es maravillosa, sus palabras te envuelven y sientes que estás visualizando cada escena.", "¡Estoy deseando leer más historias suyas!"], "name": "@loslibrosdeolivia", "src": ""}, {"title": "Una interesante novela.", "text": ["Lo empiezas a leer e inmediatamente te sientes identificada con Mónica.", "Te genera esa empatía y cercanía tan arraigada que quieres que a ese personaje le salga todo bien en la vida, la quieres proteger y sacar de las relaciones tóxicas que la rodean.", "Al mismo tiempo, te enamoras de La Vintage y sueñas con tomarte un café al lado de ese estante lleno de libros."], "name": "@libros_atenea", "src": "CEO"}, {"title": "Es una novela que te engancha desde el minuto uno…", "text": ["llena de amor, desamor, ilusiones, traiciones… donde la protagonista nos muestra lo importante que es tener una buena actitud para enfrentarse a la vida con coraje y evolucionando como persona, hasta el final, el cual es totalmente inesperado.", "¿Quién o qué será la criatura de la lluvia?"], "name": "Merche González", "src": "Opinión en planetadelibros.com"}, {"title": "No la olvidaré.", "text": ["La empecé porque el título me llamó la atención, “La historia de una criatura de la lluvia” y la leí casi de un tirón, porque engancha.", "Sí, señores engancha y sorprende. De pronto aparece la autora y habla contigo, te comenta la novela, te anima a seguir, te cuenta un poco…", "Es original como originales son sus personajes y también La Vintage, un restaurante y bar de copas que es un personaje más y del que lo único que disgusta es que solo exista en la imaginación de Luz y no podamos ir ya mismo a tomarnos ahí un gin&tonic y entablar conversación con Mónica, la encantadora y sufridora dueña del mismo."], "name": "Humberto Figarola Plaja", "src": ""}, {"title": "Es como un cuento para adultos.", "text": ["Ficción contemporánea. “La historia de una criatura de la lluvia” es una preciosa novela de prosa bella, serena e intimista. La autora, Luz Ros, nos introduce en el día a día de Mónica y en la de su preciada cafetería La Vintage. Poco a poco, y como quien no quiere la cosa, nos veremos sumergidos en esta original historia, que se irá desarrollando sutilmente ante nuestros ojos, mientras van sucediéndose paralelamente situaciones y acontecimientos muy singulares de mano de Ela, la criatura de la lluvia.", "Mónica tendrá que enfrentarse a sus miedos y eso la llevará a conocer el verdadero amor, la magia y, en última instancia, la esencia de sí misma.", "Os la recomiendo."], "name": "novelasyaparte", "src": ""}, {"title": "El libro es una continua sorpresa.", "text": ["El ritmo es constante e in crescendo y el relato, apasionante.", "El verdadero problema para los escritores noveles es que sus obras o no se leen o se leen muy poco. De modo que suele pasar que te llevas la gran y fascinante sorpresa de que lo que lees es realmente excepcional.", "Lo verdaderamente impresionante es que las conclusiones que se pueden sacar son tan diversas que hacen de esta novela una obra fuera de lo normal, extraordinaria.", "Tras haber irrumpido en el mundo de la novela con una obra tan conseguida, tan bien narrada, tan especial, tan rica gramaticalmente hablando y tan bien acabada, de una autora como Luz Ros solo podemos esperar grandes cosas, y no me cabe la menor duda de que la siguiente novela será también magnífica.", "Excelente escritora Luz Ros."], "name": "Ángel J.", "src": "@juarezabejaro"}, {"title": "Realmente sorprendido", "text": ["Estoy acostumbrado a leer temáticas de desarrollo personal o emprendedurismo cuyas redacciones tienen más o menos acierto; pero en todos los casos, sencillas y lógicas. La historia de este libro no te deja hacerte una idea clara de qué va a venir, por lo que te despierta la curiosidad continuamente.", "A esto hay que añadir algo que no me había encontrado nunca. Básicamente es como si la autora creara una especie de bucles modificados en algunos párrafos que intelectualmente te atrapan.", "La sensación es relativamente exigente y muy muy agradable. He leído cientos de libros y jamás me he encontrado con este tipo de recurso estilístico.", "Una sorpresa muy agradable dar con textos así."], "name": "Fernando", "src": "Opinión de Amazon"}, {"title": "", "text": ["«Te encontré un día y me emocionaste. Tu forma de escribir y de expresar sentimientos me parece maravillosa. No dejaré de leerte, me ayudas mucho en mi personal proceso de transformación. Me llevas acompañando tiempo y me das fuerza.", "Que belleza en tus palabras, que bonito expresado. Quien soy, como soy… llena de creencias q me limitan cómo bien dices pero me han emocionado tus últimas frases: saca lo que hay dentro de ti.", "Tienes algo que dar al mundo. Gracias mil por empujarme a volar. Gracias por tanto, Luz.»"], "name": "Merche González", "src": ""}, {"title": "", "text": ["«Te leo con una alegría… y al leerte siento que soy capaz de conseguir mis objetivos… Todo lo que escribes es hermoso y siento que me hablas a mí, porque todo lo que dices me llega al fondo de mi corazón y siento ese impulso de respirar hondo y decir aquí voy de nuevo!! Me haces tanto bien… Gracias!»"], "name": "Dianagodblog", "src": ""}],
+ press:[{"src": "img/press/caixa-forum.png", "name": "CaixaForum", "h": 31}, {"src": "img/press/click-ediciones.png", "name": "Click Ediciones", "h": 49}, {"src": "img/press/de-aqui-el-periodico.png", "name": "De Aquí El Periódico", "h": 40}, {"src": "img/press/grupo-planeta.png", "name": "Grupo Planeta", "h": 34}, {"src": "img/press/horta-noticias.png", "name": "Horta Noticias", "h": 48}, {"src": "img/press/horta-nou.png", "name": "Nou Horta", "h": 56}, {"src": "img/press/instituto-cultura-meliana.png", "name": "Institut de Cultura de Meliana", "h": 56}, {"src": "img/press/la-soci-la-caixa.png", "name": "La Soci La Caixa", "h": 43}, {"src": "img/press/las-provincias.png", "name": "Las Provincias", "h": 28}, {"src": "img/press/levante.png", "name": "Levante-EMV", "h": 42}, {"src": "img/press/logo-loto-azul-editorial.png", "name": "Loto Azul Editorial", "h": 38}, {"src": "img/press/plataforma-editorial.png", "name": "Plataforma Editorial", "h": 48}, {"src": "img/press/radio-la-puerta-de-la-piramide.png", "name": "Radio La Puerta de la Pirámide", "h": 56}, {"src": "img/press/radio-televisio-del-poble.png", "name": "Ràdio Televisió del Poble", "h": 56}, {"src": "img/press/valencia-news.png", "name": "Valencia News", "h": 28}]
+};
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="lily" viewBox="0 0 120 200"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M60 196C58 160 62 120 60 70"/><path d="M60 196C40 170 30 140 34 110M60 190C80 166 90 140 86 112"/><path d="M60 70C48 60 34 62 24 54 34 52 44 56 52 50M60 70C56 54 58 40 52 26 62 34 64 48 62 60M60 70C70 58 84 54 96 44 90 56 78 62 70 66M60 70C66 60 76 42 74 28 82 40 78 56 66 66M60 70C50 72 40 82 28 84 36 76 46 72 54 70M60 70C70 74 82 82 94 82 86 76 74 72 66 70"/><path d="M60 70C44 40 30 26 14 22M60 70C52 38 46 18 40 6M60 70C66 38 74 18 84 6M60 70C76 44 92 30 108 26M60 70C40 60 20 62 6 70M60 70C80 60 100 60 116 68"/></g></symbol>
+ <symbol id="rain" viewBox="0 0 160 150"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M30 60C14 60 10 40 26 36 24 20 46 14 54 26 60 8 90 6 96 26 110 18 128 26 124 40 140 42 140 60 124 60Z"/><path d="M44 80c-3 6-3 9 0 9s3-3 0-9M74 76c-3 6-3 9 0 9s3-3 0-9M104 82c-3 6-3 9 0 9s3-3 0-9M58 104c-3 6-3 9 0 9s3-3 0-9M90 108c-3 6-3 9 0 9s3-3 0-9M120 102c-3 6-3 9 0 9s3-3 0-9M70 132c-3 6-3 9 0 9s3-3 0-9"/><path d="M30 112c8-6 16-4 18 2-8 4-14 4-18-2zM112 130c6-8 14-8 18-2-6 6-14 6-18 2z"/></g></symbol>
+ <symbol id="fly" viewBox="0 0 140 110"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M70 30v56M70 30c-4-12-10-20-16-24M70 30c4-12 10-20 16-24"/><g class="fly-w"><path d="M68 40C52 10 18 4 8 18 0 32 20 52 66 54M72 40C88 10 122 4 132 18 140 32 120 52 74 54M66 58C40 58 22 74 28 90 36 102 56 90 68 66M74 58C100 58 118 74 112 90 104 102 84 90 72 66"/><path d="M60 46C44 30 28 26 20 26M80 46C96 30 112 26 120 26M60 64C48 72 40 82 38 88M80 64C92 72 100 82 102 88"/></g></g></symbol>
+ <symbol id="fly1" viewBox="0 0 560 640"><g transform="translate(-140 -80)" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" d="M518 512C540 420 562 300 520 210C480 130 350 92 262 108C190 122 192 182 216 240C240 300 250 332 216 380C190 420 230 452 290 458C380 468 442 480 430 458C420 438 340 440 290 455C220 472 150 492 160 520C176 546 250 572 300 604C362 620 440 590 482 545C500 525 532 520 518 512C490 540 470 560 452 580C420 620 380 640 362 668C346 694 348 708 362 694C392 668 430 622 460 576"/><path vector-effect="non-scaling-stroke" d="M518 512C548 486 580 466 618 452M518 512C570 496 624 494 678 498"/></g></symbol>
+ <symbol id="poppy" viewBox="0 0 200 300"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M72 298C74 230 78 170 80 110"/><path d="M80 110C58 108 40 92 36 70C34 56 40 46 50 44C54 36 64 34 72 40C78 32 90 32 96 40C106 36 118 42 118 54C126 60 126 76 118 90C108 104 94 110 80 110Z"/><path d="M50 44C58 62 68 84 80 110M96 40C94 62 90 84 80 110M72 40C72 62 76 86 80 110"/><path d="M76 222C100 202 120 176 134 152"/><path d="M134 152C124 136 128 112 146 102C160 114 158 138 134 152Z"/><path d="M137 148C139 130 142 116 146 102"/><path d="M73 252C42 222 30 192 36 160C56 186 70 216 73 252Z"/><path d="M73 252C56 216 46 192 36 160"/><path d="M75 240C110 226 130 200 136 180C110 190 86 214 75 240Z"/></g></symbol>
+ <symbol id="blossom" viewBox="0 0 200 160"><g stroke="currentColor" stroke-width="1" stroke-linejoin="round"><g fill="#F1EDE4"><path d="M70 92C48 100 30 118 20 140C44 132 62 116 70 92Z"/><path d="M128 64C150 50 170 46 190 50C176 66 154 72 128 64Z"/><path d="M110 120C120 138 136 148 156 150C150 132 134 120 110 120Z"/><path d="M60 50C44 34 40 18 44 4C58 16 64 32 60 50Z"/></g><g fill="#EFC3BD"><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(0 78 72)"/><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(72 78 72)"/><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(144 78 72)"/><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(216 78 72)"/><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(288 78 72)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(20 126 100)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(92 126 100)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(164 126 100)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(236 126 100)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(308 126 100)"/></g><g fill="currentColor"><circle cx="78" cy="72" r="4"/><circle cx="126" cy="100" r="3.4"/></g></g></symbol>
+</svg>
+
+<!-- COMPONENT: sticky header (se compacta al hacer scroll) -->
+<div class="hdr" id="hdr"><header class="w">
+ <nav class="l"><b>Inicio</b><a>Sobre mí</a><a>El Blog</a><a>Premios y Prensa</a></nav>
+ <div class="logo serif">Luz Ros</div>
+ <nav class="r"><a>Mis libros</a><a>Mis regalos</a><a>Contacto</a><span>&#128717; 0</span><button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></nav>
+</header>
+<nav class="mnav w" id="mnav"><a>Inicio</a><a>Sobre mí</a><a>Mis libros</a><a>Mis regalos</a><a>El Blog</a><a>Premios y Prensa</a><a>Contacto</a></nav></div>
+
+<!-- COMPONENT: hero book slider — datos: LR.books, intervalo: LR.heroInterval -->
+<section class="w hero" id="hero" aria-roledescription="carrusel" aria-label="Libros de Luz Ros">
+ <div class="rv">
+  <div class="slide-txt" aria-live="polite">
+   <div class="lead serif it">La nueva novela de Luz Ros</div>
+   <h1 class="serif">Flores<br>de escoria</h1>
+   <p>Magia, ficción y realidad se juntan para contarte la historia de dos mundos que se unirán en un solo momento para dar paso al destino.</p>
+  </div>
+  <div class="actions"><a class="btn p" href="#libro-flores">Comprar por <span class="pr">18,00 €</span></a><a class="link" href="#libro-flores">Leer la sinopsis</a></div>
+  <div class="dots" role="tablist" aria-label="Elegir libro"></div>
+ </div>
+ <div class="rings" data-speed="1" aria-hidden="true"></div>
+ <div class="archwrap rv">
+  <div class="arch-o"></div>
+  <div class="arch"><img src="img/luz-portrait.jpg" alt="Luz Ros escribiendo en su escritorio"></div>
+  <div class="plate"></div>
+  <img class="cover" src="img/lr-cover-flores.png" alt="Portada de Flores de escoria">
+  <svg class="lily draw" viewBox="0 0 120 200"><use href="#lily"/></svg>
+ </div>
+</section>
+
+<section class="facts"><div class="w">
+ <div><div class="serif">3</div><span>libros publicados</span></div>
+ <div><div class="serif">Novela</div><span>y desarrollo personal</span></div>
+ <div><div class="serif">Papel</div><span>y ebook</span></div>
+ <div><div class="serif it">Escritura</div><span>positiva</span></div>
+</div></section>
+
+<section class="intro w rv"><p class="serif it">Llega la escritura positiva de Luz Ros, con la fuerza de un mensaje motivador, directo y enriquecedor, para empujarte a vivir cada pedacito de vida.</p></section>
+
+<section class="books w" id="libros">
+ <h2 class="serif">Mis libros</h2>
+ <p class="sub center">En papel o en ebook: ¿cómo prefieres leer?</p>
+ <article id="libro-flores" class="book rv">
+  <div class="bk"><div class="plate"></div><img class="cover" src="img/lr-cover-flores.png" alt="Portada de Flores de escoria"><svg class="motif draw" viewBox="0 0 120 200"><use href="#lily"/></svg></div>
+  <div><div class="eyebrow">Nueva novela</div><h3 class="serif">Flores de escoria</h3><p>Magia, ficción y realidad se juntan para contarte la historia de dos mundos que se unirán en un solo momento para dar paso al destino.</p>
+  <div class="price"><span class="serif">18,00 €</span><span class="muted">en papel</span></div>
+  <div class="actions"><a class="btn p">Añadir al carrito</a><a class="link">Saber más</a></div></div>
+ </article>
+ <article id="libro-criatura" class="book rev rv">
+  <div class="bk"><div class="plate" style="background:var(--powder)"></div><img class="cover" src="img/lr-cover-lluvia.png" alt="Portada de La historia de una criatura de la lluvia"><svg class="motif draw" viewBox="0 0 160 150" style="width:150px"><use href="#rain"/></svg></div>
+  <div><div class="eyebrow">Novela</div><h3 class="serif">La historia de una criatura de la lluvia</h3><p>¿Qué es una criatura de la lluvia? Una vez conoces algo sobre ella, ya es imposible olvidarla: solo quieres saber más.</p>
+  <div class="price"><span class="serif">13,50 €</span><span class="muted">en papel</span></div>
+  <div class="actions"><a class="btn p">Añadir al carrito</a><a class="link">Saber más</a></div></div>
+ </article>
+ <article id="libro-mariposa" class="book rv">
+  <div class="bk"><div class="plate" style="background:var(--ivory)"></div><img class="cover" src="img/lr-cover-mariposa.png" alt="Portada de Mariposa azul"><svg class="motif draw" viewBox="0 0 560 640" style="width:150px;color:#3E5E9C"><use href="#fly1"/></svg></div>
+  <div><div class="eyebrow">Desarrollo personal</div><h3 class="serif">Mariposa azul</h3><p>Aletear, revolotear y volar para conocerte, empoderarte, descubrir tu meta verdadera, liberarte de lo que te frena y crear una nueva realidad.</p>
+  <div class="toggle"><span class="on">Papel 14,90 €</span><span>Ebook 2,99 €</span></div>
+  <div class="actions"><a class="btn p">Añadir al carrito</a><a class="link">Saber más</a></div></div>
+ </article>
+</section>
+
+<section class="reviews" id="resenas"><svg class="blossom" viewBox="0 0 200 160" aria-hidden="true"><use href="#blossom"/></svg><div class="w">
+ <div class="rv"><h2 class="serif">Lo que dicen<br>mis lectores</h2><p class="muted" style="margin-top:20px;max-width:360px">Opiniones reales publicadas en Amazon y planetadelibros.com.</p></div>
+ <!-- COMPONENT: reviews slider — datos: LR.reviews, intervalo: LR.reviewInterval -->
+ <div class="stack" id="reviews" aria-roledescription="carrusel" aria-label="Reseñas">
+  <div class="card c3" aria-hidden="true"></div><div class="card c2" aria-hidden="true"></div>
+  <article class="card front" aria-live="polite"><div class="q serif">“</div><div class="rt serif it">Una prosa muy elegante.</div><div class="rb clamp"><p>Me ha gustado como escribe la autora y me encantado la historia, los personajes y el feminismo bien entendido. Ha sido un placer leer esta novela, en muy pocos días.</p></div><div class="who"><b>Vicent S.</b><span>Opinión en Amazon</span></div></article>
+  <div class="ctrl" style="display:flex;gap:14px;align-items:center"><button class="prev" aria-label="Reseña anterior">&larr;</button><button class="next f" aria-label="Reseña siguiente">&rarr;</button><span class="count">1 / 16</span><span class="bar"><i></i></span></div>
+ </div>
+</div></section>
+
+<section class="about w" id="sobre">
+ <div class="blobwrap" data-speed="0.7" aria-hidden="true"><svg class="blob" viewBox="0 0 300 300" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path fill="#DAE5ED" d="M150 14C214 10 274 52 286 120 298 190 262 268 184 286 112 302 30 270 16 196 2 122 70 18 150 14Z"/></svg></div>
+ <div class="archwrap rv">
+  <div class="arch-o"></div>
+  <div class="arch"><img src="img/lr-photo-escritora.jpg" alt="Luz Ros con pañuelo rosa y un libro" style="object-position:55% 40%"></div>
+  <svg class="flower draw" viewBox="0 0 560 640"><use href="#fly1"/></svg>
+ </div>
+ <div class="rv">
+  <div class="lead serif it" style="font-size:36px;color:var(--rose)">Hola, me llamo</div>
+  <h2 class="serif">Luz Ros</h2>
+  <p>La vida ha querido que me convierta en escritora y comunicadora, con una finalidad bien concreta: aportar confianza, optimismo y visión a todo aquel que se cruce en mi camino.</p>
+  <p class="muted">Lo llamo escritura positiva. Aquí solo encontrarás motivación, positividad y fuerza, porque es lo que siento y lo que te quiero transmitir.</p>
+  <div class="sign serif it">Luz Ros</div>
+  <a class="btn s">Conoce más sobre mí</a>
+ </div>
+</section>
+
+<section class="motto" id="lema">
+ <div class="ring2" aria-hidden="true"></div>
+ <svg class="dec draw" style="left:80px" viewBox="0 0 120 200"><use href="#lily"/></svg>
+ <svg class="dec draw" style="right:80px;transform:scaleX(-1)" viewBox="0 0 120 200"><use href="#lily"/></svg>
+ <div class="serif words"><div class="word">Sueña.</div><div class="word it">Siente.</div><div class="word">Vive.</div></div>
+ <p>Es más que un lema, es una fórmula para ser feliz.</p>
+</section>
+
+<section class="blog w">
+ <div class="head"><div><h2 class="serif">Letras de luz</h2><p class="muted">Reflexiones, lecturas recomendadas y escritura positiva.</p></div><a class="link">Ver todo el blog</a></div>
+ <div class="posts">
+  <a class="rv"><img src="img/lr-blog-1.jpg" alt=""><div class="eyebrow">Recomendación</div><h3 class="serif">Libro recomendado del mes: «Fuego, agua y polillas de colores», de Ángeles Valero</h3><span class="link" style="text-decoration:underline">Leer más</span></a>
+  <a class="rv"><img src="img/lr-blog-2.jpg" alt=""><div class="eyebrow">Mariposa azul</div><h3 class="serif">Tú eres tu activo más valioso</h3><span class="link" style="text-decoration:underline">Leer más</span></a>
+  <a class="rv"><img src="img/lr-blog-3.jpg" alt=""><div class="eyebrow">Mariposa azul</div><h3 class="serif">¿Qué harías diferente si repitieras el día de ayer?</h3><span class="link" style="text-decoration:underline">Leer más</span></a>
+ </div>
+</section>
+
+<section class="press" id="prensa"><div class="w">
+ <h2 class="serif">He aparecido en…</h2>
+ <!-- COMPONENT: press marquee — datos: LR.press -->
+ <div class="marquee"><div class="track"><ul><li><img src="img/press/caixa-forum.png" alt="CaixaForum" style="height:31px" loading="lazy"></li><li><img src="img/press/click-ediciones.png" alt="Click Ediciones" style="height:49px" loading="lazy"></li><li><img src="img/press/de-aqui-el-periodico.png" alt="De Aquí El Periódico" style="height:40px" loading="lazy"></li><li><img src="img/press/grupo-planeta.png" alt="Grupo Planeta" style="height:34px" loading="lazy"></li><li><img src="img/press/horta-noticias.png" alt="Horta Noticias" style="height:48px" loading="lazy"></li><li><img src="img/press/horta-nou.png" alt="Nou Horta" style="height:56px" loading="lazy"></li><li><img src="img/press/instituto-cultura-meliana.png" alt="Institut de Cultura de Meliana" style="height:56px" loading="lazy"></li><li><img src="img/press/la-soci-la-caixa.png" alt="La Soci La Caixa" style="height:43px" loading="lazy"></li><li><img src="img/press/las-provincias.png" alt="Las Provincias" style="height:28px" loading="lazy"></li><li><img src="img/press/levante.png" alt="Levante-EMV" style="height:42px" loading="lazy"></li><li><img src="img/press/logo-loto-azul-editorial.png" alt="Loto Azul Editorial" style="height:38px" loading="lazy"></li><li><img src="img/press/plataforma-editorial.png" alt="Plataforma Editorial" style="height:48px" loading="lazy"></li><li><img src="img/press/radio-la-puerta-de-la-piramide.png" alt="Radio La Puerta de la Pirámide" style="height:56px" loading="lazy"></li><li><img src="img/press/radio-televisio-del-poble.png" alt="Ràdio Televisió del Poble" style="height:56px" loading="lazy"></li><li><img src="img/press/valencia-news.png" alt="Valencia News" style="height:28px" loading="lazy"></li></ul><ul aria-hidden="true"><li><img src="img/press/caixa-forum.png" alt="CaixaForum" style="height:31px" loading="lazy"></li><li><img src="img/press/click-ediciones.png" alt="Click Ediciones" style="height:49px" loading="lazy"></li><li><img src="img/press/de-aqui-el-periodico.png" alt="De Aquí El Periódico" style="height:40px" loading="lazy"></li><li><img src="img/press/grupo-planeta.png" alt="Grupo Planeta" style="height:34px" loading="lazy"></li><li><img src="img/press/horta-noticias.png" alt="Horta Noticias" style="height:48px" loading="lazy"></li><li><img src="img/press/horta-nou.png" alt="Nou Horta" style="height:56px" loading="lazy"></li><li><img src="img/press/instituto-cultura-meliana.png" alt="Institut de Cultura de Meliana" style="height:56px" loading="lazy"></li><li><img src="img/press/la-soci-la-caixa.png" alt="La Soci La Caixa" style="height:43px" loading="lazy"></li><li><img src="img/press/las-provincias.png" alt="Las Provincias" style="height:28px" loading="lazy"></li><li><img src="img/press/levante.png" alt="Levante-EMV" style="height:42px" loading="lazy"></li><li><img src="img/press/logo-loto-azul-editorial.png" alt="Loto Azul Editorial" style="height:38px" loading="lazy"></li><li><img src="img/press/plataforma-editorial.png" alt="Plataforma Editorial" style="height:48px" loading="lazy"></li><li><img src="img/press/radio-la-puerta-de-la-piramide.png" alt="Radio La Puerta de la Pirámide" style="height:56px" loading="lazy"></li><li><img src="img/press/radio-televisio-del-poble.png" alt="Ràdio Televisió del Poble" style="height:56px" loading="lazy"></li><li><img src="img/press/valencia-news.png" alt="Valencia News" style="height:28px" loading="lazy"></li></ul></div></div>
+</div></section>
+
+<section class="news" id="news"><div class="w">
+ <div class="blobwrap" data-speed="0.7" aria-hidden="true"><svg class="blob" viewBox="0 0 300 300" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path fill="#F1EDE4" d="M150 14C214 10 274 52 286 120 298 190 262 268 184 286 112 302 30 270 16 196 2 122 70 18 150 14Z"/></svg></div>
+ <svg class="fly1 draw" viewBox="0 0 560 640"><use href="#fly1"/></svg>
+ <h2 class="serif">¡No te pierdas nada!</h2>
+ <p>Suscríbete a mi newsletter y recibirás inyecciones de motivación y todas las novedades.</p>
+ <form onsubmit="event.preventDefault()"><input placeholder="Tu email" aria-label="Tu email"><button class="btn p">Sí, quiero suscribirme</button></form>
+</div></section>
+
+<section class="contact w">
+ <div><div class="serif it" style="font-size:36px;color:var(--rose)">Escríbeme</div><h2 class="serif">¡Me encanta<br>saber de ti!</h2><svg class="poppy draw" viewBox="0 0 200 300"><use href="#poppy"/></svg></div>
+ <div>
+  <label class="field">Nombre<span></span></label><label class="field">Email<span></span></label><label class="field big">Mensaje<span></span></label>
+  <div class="chk"><i></i>He leído y acepto la política de privacidad</div>
+  <a class="btn p">Enviar mensaje</a>
+  <p class="legal">Responsable: Luz Ros Alfonso. Finalidad: atender tu solicitud. Ver información completa sobre protección de datos.</p>
+  <div class="soc"><i>f</i><i>ig</i><i>yt</i><i>x</i></div>
+ </div>
+</section>
+
+<!-- COMPONENT: footer (logo original, variante clara) -->
+<footer><div class="w"><img class="flogo" src="img/logo/luzros-logo-light.png" alt="Luz Ros — Escritura positiva"><nav><a>Aviso legal</a><a>Política de privacidad</a><a>Cookies</a><a>Condiciones de venta</a><span>© 2026 Luz Ros</span></nav></div></footer>
+
+<script>
+{
+ if(location.hash!=='#static'&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('svg use').forEach(u=>{const sym=document.querySelector(u.getAttribute('href'));if(!sym)return;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=sym.innerHTML;u.replaceWith(g)});
+  document.querySelectorAll('.draw path').forEach(p=>{const l=Math.ceil(p.getTotalLength?p.getTotalLength():400);p.style.setProperty('--len',l)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+  document.querySelectorAll('.rv,.draw,.motto').forEach(el=>io.observe(el));
+ }
+}
+</script>
+
+<script>
+/* COMPONENT JS — cada bloque es independiente */
+(function(){
+ const LR=window.LR, H=location.hash, stat=H.startsWith('#static'), Q=k=>{const m=H.match(new RegExp(k+'=(\\d+)'));return m?+m[1]:null}, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const $=(q,r=document)=>r.querySelector(q);
+ /* sticky header */
+ const hdr=$('#hdr'); const onS=()=>hdr.classList.toggle('compact',scrollY>40); addEventListener('scroll',onS,{passive:true}); onS();
+ const bg=$('.burger'), mn=$('#mnav'); bg&&bg.addEventListener('click',()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+ /* hero slider */
+ const hero=$('#hero'), dots=$('.dots',hero); let hi=0, ht;
+ LR.books.forEach((b,i)=>{const d=document.createElement('button');d.setAttribute('role','tab');d.setAttribute('aria-label',b.title.replace('<br>',' '));d.innerHTML='<i></i>';d.onclick=()=>{showBook(i);restartHero()};dots.appendChild(d)});
+ function paintDots(){[...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===hi);d.setAttribute('aria-selected',i===hi);d.classList.remove('run');});const on=dots.children[hi];if(!stat&&!rm){void on.offsetWidth;on.style.setProperty('--t',LR.heroInterval+'ms');on.classList.add('run')}}
+ function showBook(i){
+  const b=LR.books[i]; hi=i; hero.classList.add('swap');
+  setTimeout(()=>{
+   $('.lead',hero).textContent=b.lead; const h=$('h1',hero); h.innerHTML=b.title; h.className='serif'+(b.size==='m'?' m':'');
+   $('.slide-txt p',hero).textContent=b.text; $('.btn.p .pr',hero).textContent=b.price;
+   hero.querySelectorAll('.actions a').forEach(a=>a.href='#libro-'+b.id);
+   const c=$('.cover',hero); c.src=b.cover; c.alt='Portada de '+b.title.replace('<br>',' ');
+   $('.plate',hero).style.background=b.plate; hero.classList.remove('swap');
+  }, stat?0:450);
+  paintDots();
+ }
+ function restartHero(){clearInterval(ht); if(stat||rm)return; ht=setInterval(()=>showBook((hi+1)%LR.books.length),LR.heroInterval)}
+ hero.addEventListener('mouseenter',()=>{clearInterval(ht);dots.classList.add('paused')});
+ hero.addEventListener('mouseleave',()=>{dots.classList.remove('paused');restartHero();paintDots()});
+ paintDots(); restartHero(); if(Q('b')!==null)showBook(Q('b')); if(/compact/.test(H)){hdr.classList.add('compact');removeEventListener('scroll',onS)}
+ /* reviews slider */
+ const box=$('#reviews'), card=$('.card.front',box), ctrl=$('.ctrl',box), bar=$('.bar i',ctrl); let ri=0, rt, open=false;
+ function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+ function paint(){
+  const r=LR.reviews[ri];
+  card.innerHTML='<div class="q serif">“</div>'+(r.title?'<div class="rt serif it">'+esc(r.title)+'</div>':'')+
+   '<div class="rb clamp">'+r.text.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div><button class="more" hidden>Leer completa</button>'+
+   '<div class="who"><b>'+esc(r.name)+'</b>'+(r.src?'<span>'+esc(r.src)+'</span>':'')+'</div>';
+  $('.count',ctrl).textContent=(ri+1)+' / '+LR.reviews.length;
+  const rb=$('.rb',card), mb=$('.more',card);
+  if(rb.scrollHeight>rb.clientHeight+4){mb.hidden=false; mb.onclick=()=>{open=!open;rb.classList.toggle('clamp',!open);mb.textContent=open?'Mostrar menos':'Leer completa';open?pause():play()}}
+ }
+ function go(d){open=false;card.classList.add('out');setTimeout(()=>{ri=(ri+d+LR.reviews.length)%LR.reviews.length;paint();card.classList.remove('out');play()},stat?0:300)}
+ function play(){clearTimeout(rt);ctrl.classList.remove('paused');bar.classList.remove('run');if(stat||rm||open)return;void bar.offsetWidth;bar.style.setProperty('--t',LR.reviewInterval+'ms');bar.classList.add('run');rt=setTimeout(()=>go(1),LR.reviewInterval)}
+ function pause(){clearTimeout(rt);ctrl.classList.add('paused')}
+ $('.prev',ctrl).onclick=()=>go(-1); $('.next',ctrl).onclick=()=>go(1);
+ box.addEventListener('mouseenter',pause); box.addEventListener('mouseleave',()=>{if(!open)play()});
+ box.addEventListener('focusin',pause);
+ if(Q('r')!==null)ri=Q('r'); paint(); play(); if(/open/.test(H)){const mb=$('.more',card); mb&&!mb.hidden&&mb.click()}
+
+ /* COMPONENT: mouse parallax por capas (estilo demo de Eduard): data-speed>0 = fondo, va en contra del cursor;
+    data-speed<0 = primer plano, va con el cursor. Máx. = LR.parallax (2,5 %) de la ventana para |speed|=1. Inercia por lerp. */
+ if(!stat){
+  const els=[...document.querySelectorAll('[data-speed]')], vis=new Set();
+  const io2=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));els.forEach(e=>io2.observe(e));
+  let tx=0,ty=0,cx=0,cy=0,raf=0;
+  addEventListener('mousemove',e=>{tx=(innerWidth/2-e.clientX)/(innerWidth/2);ty=(innerHeight/2-e.clientY)/(innerHeight/2);if(!raf)raf=requestAnimationFrame(step)},{passive:true});
+  function step(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+   const mx=innerWidth*LR.parallax, my=innerHeight*LR.parallax;
+   vis.forEach(el=>{const k=+el.dataset.speed;el.style.translate=(cx*mx*k).toFixed(2)+'px '+(cy*my*k).toFixed(2)+'px'});
+   raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.0005)?requestAnimationFrame(step):0}
+ }
+})();
+</script>
+</body>
+</html>

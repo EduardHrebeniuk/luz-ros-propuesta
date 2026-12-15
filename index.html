@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luz Ros — Propuesta de diseño</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#FAF9F5;--ivory:#F1EDE4;--blush:#EDE2E1;--powder:#DAE5ED;--wine:#5E2428;--muted:#7A5153;--rose:#A8645F;--roseL:#E8B4AE;--onw:#F5EFE6;--line:#D9CCC6;--blue:#3E5E9C;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:#E9E3DC}
+body{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--wine);overflow-x:clip}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1}
+.it{font-style:italic}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(233,227,220,.92);backdrop-filter:blur(8px)}
+.bar .t{font-family:"Instrument Serif",serif;font-size:22px;margin-right:auto}
+.bar button,.bar a{height:40px;min-width:44px;padding:0 14px;border:1px solid var(--wine);background:none;color:var(--wine);font:500 14px Inter;cursor:pointer;border-radius:999px;display:inline-flex;align-items:center;text-decoration:none}
+.bar button.on{background:var(--wine);color:var(--onw)}
+.bar .n{font-size:14px;color:var(--muted);min-width:56px;text-align:center}
+/* deck */
+.deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:20px 16px 60px}
+.frame{width:min(100%,1440px);aspect-ratio:16/9;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(94,36,40,.12);scroll-margin-top:70px}
+.s{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--paper);overflow:hidden;padding:84px 96px}
+.s h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:72px;line-height:1;letter-spacing:-.01em}
+.s .lead{font-size:22px;line-height:1.5;color:var(--muted);max-width:760px;margin-top:18px}
+.s .pg{position:absolute;right:96px;bottom:44px;font-size:15px;color:var(--muted)}
+.s .brand{position:absolute;left:96px;bottom:44px;font:24px "Instrument Serif",serif}
+html:not(.ua) [data-l=ua]{display:none!important}
+.ua [data-l=es]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:10px;position:relative;padding:16px 30px;background:var(--wine);color:var(--onw);font:500 17px Inter;border:0;cursor:pointer;text-decoration:none}
+.btn::after{content:"";position:absolute;inset:0;border:1px solid var(--wine);transform:translate(6px,6px);transition:transform .35s var(--ease);pointer-events:none}
+.btn:hover::after{transform:none}
+/* 1 cover */
+#s1{background:var(--blush);padding:0}
+#s1 .txt{position:absolute;left:110px;top:150px;width:760px}
+#s1 h1{font:400 136px/0.92 "Instrument Serif",serif;letter-spacing:-.02em;margin:22px 0 34px}
+#s1 .k{font:italic 34px "Instrument Serif",serif;color:var(--rose)}
+#s1 .meta{font-size:20px;color:var(--muted)}
+#s1 .rings{position:absolute;right:-120px;top:-110px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,transparent 0 33%,#fff 33.2% 33.5%,transparent 33.7% 46%,#fff 46.2% 46.5%,transparent 46.7% 59%,#fff 59.2% 59.5%,transparent 59.7% 72%,#fff 72.2% 72.5%,transparent 72.7%),var(--powder)}
+#s1 .arch{position:absolute;right:170px;bottom:0;width:450px;height:640px;border-radius:225px 225px 0 0;overflow:hidden}
+#s1 .arch img{width:100%;height:100%;object-fit:cover}
+#s1 .archo{position:absolute;right:150px;bottom:0;width:490px;height:660px;border:1px solid var(--wine);border-bottom:0;border-radius:245px 245px 0 0}
+#s1 .fly{position:absolute;right:560px;bottom:70px;width:170px;color:var(--blue)}
+/* 2 brief */
+#s2 .cols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:34px;margin-top:60px}
+.box{padding:34px 34px 38px;background:var(--ivory)}
+.box h3{font:400 34px/1.1 "Instrument Serif",serif;margin-bottom:16px}
+.box p,.box li{font-size:20px;line-height:1.5;color:var(--muted)}
+.box ul{padding-left:22px}.box li{margin:6px 0}
+.box.p{background:var(--powder)}.box.b{background:var(--blush)}
+/* 3 palette */
+#s3 .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px}
+#s3 .sw div{height:170px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px;border:1px solid rgba(94,36,40,.08)}
+#s3 .sw b{font:400 28px "Instrument Serif",serif;display:block}
+#s3 .mot{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:22px}
+#s3 .mot figure{height:250px;background:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0}
+#s3 .mot svg{height:150px;width:150px}
+#s3 .mot figcaption{font-size:16px;color:var(--muted);text-align:center;padding:0 10px}
+.rg{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,transparent 0 33%,#fff 33.2% 34%,transparent 34.2% 50%,#fff 50.2% 51%,transparent 51.2% 67%,#fff 67.2% 68%,transparent 68.2%),var(--powder)}
+/* 4 recommended */
+#s4{background:var(--wine);color:var(--onw);display:grid;grid-template-columns:560px 1fr;gap:70px}
+#s4 h2{font-size:92px}
+#s4 .tag{display:inline-block;padding:8px 16px;border:1px solid var(--roseL);color:var(--roseL);font-size:16px;margin-bottom:28px}
+#s4 .lead{color:#E4D3CF}
+#s4 ul{margin:30px 0 40px;padding-left:22px;font-size:20px;line-height:1.6;color:#E4D3CF}
+#s4 .btn{background:var(--onw);color:var(--wine)}#s4 .btn::after{border-color:var(--onw)}
+.scr{height:732px;overflow:hidden;background:#fff;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.scr img{width:100%;display:block}
+.js .scr:hover img{animation:pan 26s linear infinite alternate}
+@keyframes pan{to{transform:translateY(calc(-100% + 732px))}}
+/* 5 new blocks */
+#s5 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+#s5 .it2{padding:26px 24px 28px;background:var(--ivory);min-height:200px}
+#s5 .it2:nth-child(3n+2){background:var(--blush)}#s5 .it2:nth-child(3n){background:var(--powder)}
+#s5 h3{font:400 30px/1.05 "Instrument Serif",serif;margin-bottom:12px}
+#s5 p{font-size:18px;line-height:1.45;color:var(--muted)}
+/* 6 animations */
+#s6{display:grid;grid-template-columns:500px 1fr;gap:56px;padding-top:70px}
+#s6 h2{font-size:64px}
+#s6 ol{list-style:none;padding:0;margin-top:22px;display:flex;flex-direction:column;gap:2px}
+#s6 li button{width:100%;text-align:left;padding:9px 16px;background:none;border:1px solid transparent;font:inherit;color:var(--wine);cursor:pointer;display:block}
+#s6 li button b{display:block;font:400 24px/1.1 "Instrument Serif",serif}
+#s6 li button span{display:block;font-size:15px;line-height:1.35;color:var(--muted)}
+#s6 li button .st2{display:inline-block;color:var(--wine);font:500 12px Inter;padding:2px 8px;margin-left:8px;vertical-align:middle;background:var(--powder);color:var(--wine)}
+#s6 li button.on{background:var(--blush);border-color:var(--line)}
+.live{position:relative;height:742px;background:#fff;overflow:hidden;box-shadow:0 20px 60px rgba(94,36,40,.15)}
+.live iframe{position:absolute;left:0;top:0;width:1440px;height:1336px;border:0;transform:scale(.7413);transform-origin:0 0}
+.live .hint{position:absolute;left:16px;bottom:14px;background:rgba(94,36,40,.9);color:var(--onw);font-size:15px;padding:8px 14px}
+.print-only{display:none}
+/* 7 others */
+#s7 .vs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+#s7 figure{margin:0;cursor:pointer}
+#s7 .th{height:420px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+#s7 .th img{width:100%}
+#s7 figure.rec .th{outline:3px solid var(--wine);outline-offset:4px}
+#s7 figcaption{margin-top:16px}
+#s7 figcaption b{font:400 30px/1 "Instrument Serif",serif;display:block}
+#s7 figcaption span{font-size:17px;color:var(--muted);line-height:1.4;display:block;margin-top:6px}
+#s7 .pill{display:inline-block;font-size:14px;padding:3px 10px;background:var(--wine);color:var(--onw);margin-left:8px;vertical-align:middle}
+/* 8 logo */
+#s8 .lg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+#s8 .card{display:flex;flex-direction:column}
+#s8 .on-l{height:250px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:20px}
+#s8 .on-d{height:110px;background:var(--wine);display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:var(--onw)}
+#s8 .fav{width:44px;height:44px;border-radius:50%;background:var(--onw);display:flex;align-items:center;justify-content:center}
+#s8 h3{font:400 28px "Instrument Serif",serif;margin:16px 0 4px}
+#s8 p{font-size:16px;color:var(--muted);line-height:1.4}
+#s8 .card.rec .on-l{outline:3px solid var(--wine);outline-offset:4px}
+.wm{display:flex;flex-direction:column;align-items:center;color:var(--wine)}
+.wm .n{font:400 58px/1 "Instrument Serif",serif;letter-spacing:.01em}
+.wm .tg{font:400 13px Inter;letter-spacing:.06em;margin-top:6px;color:var(--rose)}
+.lg1{display:flex;align-items:center;gap:16px}
+.lg1 .seal{width:86px;height:86px;border:1.5px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lg1 .seal img{width:52px}
+.lg1 .seal2{width:86px;height:86px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lg2{position:relative;display:flex;flex-direction:column;align-items:center}
+.lg2 .n{font:italic 400 72px/1 "Instrument Serif",serif}
+.lg2 svg{position:absolute;right:-34px;top:-30px;width:56px;color:var(--blue)}
+.lg3{display:flex;flex-direction:column;align-items:center;gap:10px}
+.lg3 .a{width:70px;height:92px;border:1.5px solid currentColor;border-bottom:0;border-radius:35px 35px 0 0;display:flex;align-items:center;justify-content:center}
+.lg3 .a img{width:44px}
+/* 9 next */
+#s9{background:var(--blush)}
+#s9 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border-top:1px solid var(--wine)}
+#s9 .st{padding:28px 28px 0 0}
+#s9 .st .num{font:400 96px/1 "Instrument Serif",serif;color:var(--rose)}
+#s9 .st h3{font:400 34px/1.1 "Instrument Serif",serif;margin:14px 0 10px}
+#s9 .st p{font-size:19px;color:var(--muted);line-height:1.45}
+#s9 .st.now .num{color:var(--wine)}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(40,16,18,.82);display:none;flex-direction:column}
+.ov.open{display:flex}
+.ov .top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;color:var(--onw)}
+.ov .top button{height:44px;padding:0 18px;border:1px solid var(--onw);background:none;color:var(--onw);font:500 15px Inter;cursor:pointer;border-radius:999px}
+.ov .body{flex:1;overflow:auto;display:flex;justify-content:center}
+.ov iframe{width:min(1440px,100%);height:100%;border:0;background:#fff}
+.ov img{width:min(1440px,100%);height:auto;align-self:flex-start}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media print{
+ @page{size:1600px 900px;margin:0}
+ html,body{background:none}
+ .bar,.ov{display:none!important}
+ .deck{display:block;padding:0}
+ .frame{width:1600px;height:900px;aspect-ratio:auto;box-shadow:none;break-after:page;page-break-after:always}
+ .s{transform:none!important}
+ .live iframe{display:none}.print-only{display:block}
+ .scr img{animation:none!important}
+}
+@media (prefers-reduced-motion:reduce){.js .scr:hover img{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="lily" viewBox="0 0 120 200"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M60 196C58 160 62 120 60 70"/><path d="M60 196C40 170 30 140 34 110M60 190C80 166 90 140 86 112"/><path d="M60 70C48 60 34 62 24 54 34 52 44 56 52 50M60 70C56 54 58 40 52 26 62 34 64 48 62 60M60 70C70 58 84 54 96 44 90 56 78 62 70 66M60 70C66 60 76 42 74 28 82 40 78 56 66 66M60 70C50 72 40 82 28 84 36 76 46 72 54 70M60 70C70 74 82 82 94 82 86 76 74 72 66 70"/><path d="M60 70C44 40 30 26 14 22M60 70C52 38 46 18 40 6M60 70C66 38 74 18 84 6M60 70C76 44 92 30 108 26M60 70C40 60 20 62 6 70M60 70C80 60 100 60 116 68"/></g></symbol>
+<symbol id="rain" viewBox="0 0 160 150"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M30 60C14 60 10 40 26 36 24 20 46 14 54 26 60 8 90 6 96 26 110 18 128 26 124 40 140 42 140 60 124 60Z"/><path d="M44 80c-3 6-3 9 0 9s3-3 0-9M74 76c-3 6-3 9 0 9s3-3 0-9M104 82c-3 6-3 9 0 9s3-3 0-9M58 104c-3 6-3 9 0 9s3-3 0-9M90 108c-3 6-3 9 0 9s3-3 0-9M120 102c-3 6-3 9 0 9s3-3 0-9M70 132c-3 6-3 9 0 9s3-3 0-9"/><path d="M30 112c8-6 16-4 18 2-8 4-14 4-18-2zM112 130c6-8 14-8 18-2-6 6-14 6-18 2z"/></g></symbol>
+<symbol id="fly1" viewBox="0 0 560 640"><g transform="translate(-140 -80)" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" d="M518 512C540 420 562 300 520 210C480 130 350 92 262 108C190 122 192 182 216 240C240 300 250 332 216 380C190 420 230 452 290 458C380 468 442 480 430 458C420 438 340 440 290 455C220 472 150 492 160 520C176 546 250 572 300 604C362 620 440 590 482 545C500 525 532 520 518 512C490 540 470 560 452 580C420 620 380 640 362 668C346 694 348 708 362 694C392 668 430 622 460 576"/><path vector-effect="non-scaling-stroke" d="M518 512C548 486 580 466 618 452M518 512C570 496 624 494 678 498"/></g></symbol>
+<symbol id="poppy" viewBox="0 0 200 300"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M72 298C74 230 78 170 80 110"/><path d="M80 110C58 108 40 92 36 70C34 56 40 46 50 44C54 36 64 34 72 40C78 32 90 32 96 40C106 36 118 42 118 54C126 60 126 76 118 90C108 104 94 110 80 110Z"/><path d="M50 44C58 62 68 84 80 110M96 40C94 62 90 84 80 110M72 40C72 62 76 86 80 110"/><path d="M76 222C100 202 120 176 134 152"/><path d="M134 152C124 136 128 112 146 102C160 114 158 138 134 152Z"/><path d="M137 148C139 130 142 116 146 102"/><path d="M73 252C42 222 30 192 36 160C56 186 70 216 73 252Z"/><path d="M73 252C56 216 46 192 36 160"/><path d="M75 240C110 226 130 200 136 180C110 190 86 214 75 240Z"/></g></symbol>
+<symbol id="blossom" viewBox="0 0 200 160"><g stroke="currentColor" stroke-width="1" stroke-linejoin="round"><g fill="#F1EDE4"><path d="M70 92C48 100 30 118 20 140C44 132 62 116 70 92Z"/><path d="M128 64C150 50 170 46 190 50C176 66 154 72 128 64Z"/><path d="M110 120C120 138 136 148 156 150C150 132 134 120 110 120Z"/><path d="M60 50C44 34 40 18 44 4C58 16 64 32 60 50Z"/></g><g fill="#EFC3BD"><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(0 78 72)"/><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(72 78 72)"/><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(144 78 72)"/><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(216 78 72)"/><ellipse cx="78" cy="48" rx="11" ry="24" transform="rotate(288 78 72)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(20 126 100)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(92 126 100)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(164 126 100)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(236 126 100)"/><ellipse cx="126" cy="80" rx="9" ry="20" transform="rotate(308 126 100)"/></g><g fill="currentColor"><circle cx="78" cy="72" r="4"/><circle cx="126" cy="100" r="3.4"/></g></g></symbol>
+</svg>
+<div class="bar">
+ <div class="t">Luz Ros</div>
+ <button id="prev" aria-label="Anterior">&larr;</button><span class="n" id="cnt">1 / 8</span><button id="next" aria-label="Siguiente">&rarr;</button>
+ <button id="les" class="on" aria-pressed="true">ES</button><button id="lua" aria-pressed="false">UA</button>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- 1 COVER -->
+<div class="frame" id="f1"><section class="s" id="s1">
+ <div class="rings"></div>
+ <div class="archo"></div>
+ <div class="arch"><img src="d/img/luz-portrait.jpg" alt="Luz Ros"></div>
+ <svg class="fly" viewBox="0 0 560 640" aria-hidden="true"><use href="#fly1"/></svg>
+ <div class="txt">
+  <div class="k" data-l="es">Propuesta de diseño · luzros.es</div><div class="k" data-l="ua">Пропозиція дизайну · luzros.es</div>
+  <h1 data-l="es">Una nueva casa para tus palabras</h1><h1 data-l="ua">Новий дім для твоїх слів</h1>
+  <p class="meta" data-l="es">Página de inicio · versión de escritorio · diciembre 2026</p><p class="meta" data-l="ua">Головна сторінка · версія для комп'ютера · грудень 2026</p>
+ </div>
+</section></div>
+
+<!-- 2 BRIEF -->
+<div class="frame" id="f2"><section class="s" id="s2">
+ <h2 data-l="es">De dónde partimos</h2><h2 data-l="ua">Від чого ми відштовхувались</h2>
+ <p class="lead" data-l="es">Querías una web más actual que se pareciera a ti. No hemos tocado lo que ya funciona: solo la forma de contarlo.</p>
+ <p class="lead" data-l="ua">Ти хотіла сучасніший сайт, схожий на тебе. Те, що вже працює, ми не чіпали, змінили лише подачу.</p>
+ <div class="cols">
+  <div class="box b"><h3 data-l="es">Lo que nos pediste</h3><h3 data-l="ua">Що ти просила</h3>
+   <ul data-l="es"><li>Un estilo fino y elegante</li><li>Delicado, pero con color</li><li>Cerca de la naturaleza</li></ul>
+   <ul data-l="ua"><li>Тонкий, елегантний стиль</li><li>Ніжно, але з кольором</li><li>Близько до природи</li></ul></div>
+  <div class="box"><h3 data-l="es">Lo que mantenemos</h3><h3 data-l="ua">Що лишаємо</h3>
+   <ul data-l="es"><li>La estructura de tu página</li><li>Tus libros, precios y tienda</li><li>Blog, prensa, newsletter y contacto</li></ul>
+   <ul data-l="ua"><li>Структуру твоєї сторінки</li><li>Книги, ціни й магазин</li><li>Блог, пресу, розсилку й контакти</li></ul></div>
+  <div class="box p"><h3 data-l="es">Lo que cambiamos</h3><h3 data-l="ua">Що змінюємо</h3>
+   <ul data-l="es"><li>Colores y tipografía</li><li>Cómo se presentan los bloques</li><li>Algo de movimiento suave</li></ul>
+   <ul data-l="ua"><li>Кольори й шрифти</li><li>Як подаються блоки</li><li>Трохи м'якого руху</li></ul></div>
+ </div>
+ <div class="brand">Luz Ros</div><div class="pg">2</div>
+</section></div>
+
+<!-- 3 PALETTE -->
+<div class="frame" id="f3"><section class="s" id="s3">
+ <h2 data-l="es">Todo sale de tu mundo</h2><h2 data-l="ua">Усе — з твого світу</h2>
+ <p class="lead" data-l="es">Los colores son los de tu paleta de Instagram. Las ilustraciones, tus propios motivos del blog y de tus portadas, redibujados a línea fina.</p>
+ <p class="lead" data-l="ua">Кольори — з твоєї палітри для Instagram. Ілюстрації — твої власні мотиви з блогу й обкладинок, перемальовані тонкою лінією.</p>
+ <div class="sw">
+  <div style="background:#5E2428;color:#F5EFE6"><b data-l="es">Vino</b><b data-l="ua">Вино</b>#5E2428</div>
+  <div style="background:#EDE2E1"><b data-l="es">Rubor</b><b data-l="ua">Рум'янець</b>#EDE2E1</div>
+  <div style="background:#DAE5ED"><b data-l="es">Azul empolvado</b><b data-l="ua">Пудрово-блакитний</b>#DAE5ED</div>
+  <div style="background:#F1EDE4"><b data-l="es">Marfil</b><b data-l="ua">Слонова кістка</b>#F1EDE4</div>
+  <div style="background:#FAF9F5"><b data-l="es">Papel</b><b data-l="ua">Папір</b>#FAF9F5</div>
+ </div>
+ <div class="mot">
+  <figure><svg viewBox="0 0 560 640" style="color:var(--blue)" aria-hidden="true"><use href="#fly1"/></svg><figcaption data-l="es">Mariposa de una línea</figcaption><figcaption data-l="ua">Метелик однією лінією</figcaption></figure>
+  <figure><svg viewBox="0 0 120 200" aria-hidden="true"><use href="#lily"/></svg><figcaption data-l="es">Flor de Flores de escoria</figcaption><figcaption data-l="ua">Квітка з «Flores de escoria»</figcaption></figure>
+  <figure><svg viewBox="0 0 200 300" style="color:var(--rose)" aria-hidden="true"><use href="#poppy"/></svg><figcaption data-l="es">Amapola a línea</figcaption><figcaption data-l="ua">Мак лінією</figcaption></figure>
+  <figure><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#blossom"/></svg><figcaption data-l="es">Ramita en flor</figcaption><figcaption data-l="ua">Квітуча гілочка</figcaption></figure>
+  <figure><div class="rg"></div><figcaption data-l="es">Círculos de tus imágenes</figcaption><figcaption data-l="ua">Кола з твоїх зображень</figcaption></figure>
+ </div>
+ <div class="brand">Luz Ros</div><div class="pg">3</div>
+</section></div>
+
+<!-- 4 RECOMMENDED -->
+<div class="frame" id="f4"><section class="s" id="s4">
+ <div>
+  <div class="tag" data-l="es">Propuesta 1 · recomendada</div><div class="tag" data-l="ua">Пропозиція 1 · рекомендована</div>
+  <h2 data-l="es">«Luz»: capas, arcos y movimiento</h2><h2 data-l="ua">«Luz»: шари, арки й рух</h2>
+  <p class="lead" data-l="es">La más moderna y la más viva. Ya funciona como una página real: puedes navegarla.</p>
+  <p class="lead" data-l="ua">Найсучасніша й найживіша. Вже працює як справжня сторінка: її можна гортати.</p>
+  <ul data-l="es"><li>Tu foto en un arco, con el libro delante</li><li>Libros que se van turnando arriba</li><li>Capas y sombras suaves en libros y botones</li></ul>
+  <ul data-l="ua"><li>Твоє фото в арці, книга попереду</li><li>Книги змінюють одна одну вгорі</li><li>Шари й м'які тіні на книгах і кнопках</li></ul>
+  <button class="btn live-open"><span data-l="es">Ver la página en vivo</span><span data-l="ua">Відкрити живу сторінку</span></button>
+ </div>
+ <div class="scr" title="Pasa el ratón para recorrer la página"><img src="img/var-d-full.jpg" alt="Propuesta 1, página completa"></div>
+ <div class="pg" style="color:#E4D3CF">4</div>
+</section></div>
+
+<!-- 5 NEW BLOCKS -->
+<div class="frame" id="f5"><section class="s" id="s5">
+ <h2 data-l="es">Lo nuevo en la página, y por qué</h2><h2 data-l="ua">Що нового на сторінці і навіщо</h2>
+ <p class="lead" data-l="es">Cada bloque nuevo tiene una tarea sencilla: que el lector encuentre antes, entienda antes y se anime antes.</p>
+ <p class="lead" data-l="ua">Кожен новий блок має просте завдання: щоб читач швидше знайшов, швидше зрозумів і швидше захотів.</p>
+ <div class="grid" id="newgrid"></div>
+ <div class="brand">Luz Ros</div><div class="pg">5</div>
+</section></div>
+
+<!-- 6 ANIMATIONS -->
+<div class="frame" id="f6"><section class="s" id="s6">
+ <div>
+  <h2 data-l="es">Propuestas de animación</h2><h2 data-l="ua">Пропозиції анімацій</h2>
+  <p class="lead" style="font-size:18px" data-l="es">Esto es lo que proponemos. Las marcadas ya se pueden ver en la página de ejemplo de la derecha; el resto se puede aplicar igual, también a las otras propuestas.</p><p class="lead" style="font-size:18px" data-l="ua">Це те, що ми пропонуємо. Позначені вже можна побачити на прикладі праворуч; решту можна відтворити так само, і на інших пропозиціях теж.</p>
+  <ol id="anims"></ol>
+ </div>
+ <div class="live" id="live">
+  <iframe id="liveF" title="Propuesta 1 en vivo" loading="lazy" src="d/index.html#hero"></iframe>
+  <img class="print-only" src="img/d-anim.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">
+  <div class="hint" id="hint"></div>
+ </div>
+ <div class="pg">6</div>
+</section></div>
+
+<!-- 7 OTHERS -->
+<div class="frame" id="f7"><section class="s" id="s7">
+ <h2 data-l="es">Otros caminos posibles</h2><h2 data-l="ua">Інші можливі шляхи</h2>
+ <p class="lead" data-l="es">Los mismos bloques y la misma paleta, con cuatro caracteres distintos. Pulsa una propuesta para verla entera.</p>
+ <p class="lead" data-l="ua">Ті самі блоки й палітра, але чотири різні характери. Натисни на пропозицію, щоб побачити її повністю.</p>
+ <div class="vs" id="vs"></div>
+ <div class="pg">7</div>
+</section></div>
+
+<!-- 8 LOGO -->
+<div class="frame" id="f8"><section class="s" id="s8">
+ <h2 data-l="es">Tu logotipo, al día</h2><h2 data-l="ua">Твій логотип, оновлений</h2>
+ <p class="lead" data-l="es">Tu «L» caligráfica se queda: es tuya y ya se reconoce. Cambiamos el color a tu vino y la acercamos a la letra de la web.</p>
+ <p class="lead" data-l="ua">Твоя каліграфічна «L» лишається: вона твоя, і її вже впізнають. Міняємо колір на твій винний і наближаємо до шрифту сайту.</p>
+ <div class="lg">
+  <div class="card">
+   <div class="on-l"><img src="img/logo/orig-wine.png" alt="Logotipo original en color vino" style="width:290px"></div>
+   <div class="on-d"><img src="d/img/logo/luzros-logo-light.png" alt="" style="height:52px"><div class="fav"><img src="img/logo/L-wine.png" alt="" style="width:26px"></div></div>
+   <h3 data-l="es">0 · El de siempre, ordenado</h3><h3 data-l="ua">0 · Той самий, охайний</h3>
+   <p data-l="es">Tu logo actual en el vino de tu paleta, con versión clara para fondos oscuros.</p><p data-l="ua">Твій нинішній логотип у винному кольорі палітри, плюс світла версія для темного фону.</p>
+  </div>
+  <div class="card rec">
+   <div class="on-l"><div class="lg1"><div class="seal"><img src="img/logo/L-wine.png" alt=""></div><div class="wm" style="align-items:flex-start"><div class="n">Luz Ros</div><div class="tg">Escritura positiva</div></div></div></div>
+   <div class="on-d"><div class="lg1" style="color:var(--onw)"><div class="seal" style="width:62px;height:62px"><img src="img/logo/L-light.png" alt="" style="width:38px"></div><div class="serif" style="font-size:38px">Luz Ros</div></div><div class="fav"><img src="img/logo/L-wine.png" alt="" style="width:26px"></div></div>
+   <h3 data-l="es">1 · Sello ligero</h3><h3 data-l="ua">1 · Легка печатка</h3>
+   <p data-l="es">Tu «L» dentro de un círculo fino, no relleno. Más aire, más elegante.</p><p data-l="ua">Твоя «L» у тонкому колі без заливки. Більше повітря, більше елегантності.</p>
+  </div>
+  <div class="card">
+   <div class="on-l"><div class="lg2"><svg viewBox="0 0 560 640" aria-hidden="true"><use href="#fly1"/></svg><div class="n">Luz Ros</div><div class="wm"><div class="tg">Escritura positiva</div></div></div></div>
+   <div class="on-d"><div class="serif it" style="font-size:44px;color:var(--onw)">Luz Ros</div><div class="fav"><svg viewBox="0 0 560 640" style="width:28px;color:var(--blue)" aria-hidden="true"><use href="#fly1"/></svg></div></div>
+   <h3 data-l="es">2 · Firma con mariposa</h3><h3 data-l="ua">2 · Підпис із метеликом</h3>
+   <p data-l="es">Tu nombre como una firma y tu mariposa de una línea. Ligero y personal.</p><p data-l="ua">Твоє ім'я як підпис і твій метелик однією лінією. Легко й особисто.</p>
+  </div>
+  <div class="card">
+   <div class="on-l"><div class="lg3"><div class="a"><img src="img/logo/L-wine.png" alt=""></div><div class="wm"><div class="n" style="font-size:48px">Luz Ros</div><div class="tg">Escritura positiva</div></div></div></div>
+   <div class="on-d"><div style="display:flex;align-items:center;gap:14px;color:var(--onw)"><div class="lg3"><div class="a" style="width:40px;height:52px"><img src="img/logo/L-light.png" alt="" style="width:26px"></div></div><div class="serif" style="font-size:38px">Luz Ros</div></div><div class="fav"><img src="img/logo/L-wine.png" alt="" style="width:26px"></div></div>
+   <h3 data-l="es">3 · Arco</h3><h3 data-l="ua">3 · Арка</h3>
+   <p data-l="es">Tu «L» bajo el mismo arco que enmarca tus fotos en la web.</p><p data-l="ua">Твоя «L» під тією ж аркою, що обрамлює твої фото на сайті.</p>
+  </div>
+ </div>
+ <div class="pg">8</div>
+</section></div>
+
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Vista completa">
+ <div class="top"><span id="ovT"></span><button id="ovX"><span data-l="es">Cerrar</span><span data-l="ua">Закрити</span></button></div>
+ <div class="body" id="ovB"></div>
+</div>
+
+<script>
+{
+const NEW=[
+ {es:["Libros que se turnan arriba","Tus tres libros a la vista desde el primer segundo, con precio y botón de compra."],ua:["Книги змінюються вгорі","Усі три книги видно з першої секунди, з ціною й кнопкою купівлі."]},
+ {es:["Franja de datos","En tres segundos se entiende quién eres y qué escribes."],ua:["Смуга фактів","За три секунди зрозуміло, хто ти і що пишеш."]},
+ {es:["Comprar desde la portada","Precio y «Añadir al carrito» junto a cada libro: se compra sin buscar."],ua:["Купівля з головної","Ціна й «Añadir al carrito» біля кожної книги: купують, не шукаючи."]},
+ {es:["Reseñas de lectores","Lo que dicen otros lectores convence más que cualquier texto."],ua:["Відгуки читачів","Слова інших читачів переконують більше за будь-який текст."]},
+ {es:["Blog en la portada","Tus últimos textos a un clic: más visitas al blog."],ua:["Блог на головній","Останні тексти за один клік: більше відвідувань блогу."]},
+ {es:["Prensa en movimiento","Todas tus apariciones a la vista: dan confianza sin ocupar espacio."],ua:["Преса в русі","Усі публікації на виду: дають довіру й не займають місця."]},
+ {es:["Menú siempre a mano","El menú te acompaña al bajar: nadie tiene que volver arriba."],ua:["Меню завжди під рукою","Меню їде за читачем: нікому не треба повертатися вгору."]},
+ {es:["Tu lema como pausa","«Sueña. Siente. Vive.» sobre el mar: el momento que se recuerda."],ua:["Девіз як пауза","«Sueña. Siente. Vive.» на тлі моря: момент, який запам'ятовують."]}
+];
+const ANIM=[
+ {id:"hero",live:1,es:["Libros que cambian","Cada 7 s cambian libro, texto y precio del botón."],ua:["Книги змінюються","Кожні 7 с змінюються книга, текст і ціна в кнопці."],h:{es:"Espera unos segundos: cambia el libro",ua:"Зачекай кілька секунд: книга зміниться"}},
+ {id:"hero",live:1,p:1,es:["Fondo que sigue al ratón","Los círculos se desplazan un poco con el ratón."],ua:["Фон іде за мишкою","Кола трохи зсуваються разом із мишкою."],h:{es:"Mueve el ratón sobre la página",ua:"Поводь мишкою над сторінкою"}},
+ {id:"libros",es:["Líneas que se dibujan","Las flores y la lluvia se trazan solas al aparecer."],ua:["Лінії малюються","Квіти й дощ промальовуються самі, коли з'являються."],h:{es:"Mira cómo se dibujan las líneas",ua:"Подивись, як малюються лінії"}},
+ {id:"libros",b:1,es:["Libros y botones en capas","Al pasar el ratón el libro se eleva y el contorno del botón encaja."],ua:["Шари на книгах і кнопках","Під мишкою книга піднімається, а рамка кнопки стає на місце."],h:{es:"Pasa el ratón por un libro o un botón",ua:"Наведи мишку на книгу чи кнопку"}},
+ {id:"resenas",live:1,es:["Reseñas que pasan solas","Cambian cada 10 s; las largas se abren con «Leer completa»."],ua:["Відгуки гортаються самі","Змінюються кожні 10 с; довгі відкриваються кнопкою «Leer completa»."],h:{es:"Usa las flechas o espera 10 s",ua:"Натисни стрілки або зачекай 10 с"}},
+ {id:"prensa",live:1,es:["Prensa en movimiento","Los logotipos pasan despacio y se paran con el ratón."],ua:["Логотипи преси пливуть","Логотипи повільно рухаються й зупиняються під мишкою."],h:{es:"Pasa el ratón para pararlos",ua:"Наведи мишку, щоб зупинити"}},
+ {id:"lema",es:["El lema palabra a palabra","«Sueña. Siente. Vive.» aparece por partes."],ua:["Девіз по словах","«Sueña. Siente. Vive.» з'являється частинами."],h:{es:"Las palabras aparecen una a una",ua:"Слова з'являються по одному"}}
+];
+const VS=[
+ {img:"img/var-d-full.jpg",rec:1,es:["1 · Luz","Capas, arcos y movimiento: la más viva."],ua:["1 · Luz","Шари, арки й рух: найживіша."]},
+ {img:"img/var-a-full.jpg",es:["2 · Jardín de papel","Tarjetas de color y letra clásica: la más romántica."],ua:["2 · Jardín de papel","Кольорові картки й класичний шрифт: найромантичніша."]},
+ {img:"img/var-b-full.jpg",es:["3 · Acuarela","Foto grande y círculos de acuarela: la más luminosa."],ua:["3 · Acuarela","Велике фото й акварельні кола: найсвітліша."]},
+ {img:"img/var-c-full.jpg",es:["4 · Carta","Título de cartel y libros en lista: la más editorial."],ua:["4 · Carta","Заголовок-плакат і книги списком: найбільш журнальна."]}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi=(o,i,tag)=>`<${tag} data-l="es">${esc(o.es[i])}</${tag}><${tag} data-l="ua">${esc(o.ua[i])}</${tag}>`;
+document.getElementById('newgrid').innerHTML=NEW.map(n=>`<div class="it2">${bi(n,0,'h3')}${bi(n,1,'p')}</div>`).join('');
+document.getElementById('anims').innerHTML=ANIM.map((a,i)=>`<li><button data-i="${i}" class="${i?'':'on'}"><b data-l="es">${esc(a.es[0])}${a.live?'<span class="st2">Ya en la página</span>':''}</b><b data-l="ua">${esc(a.ua[0])}${a.live?'<span class="st2">Вже на сторінці</span>':''}</b>${bi(a,1,'span')}</button></li>`).join('');
+document.getElementById('vs').innerHTML=VS.map((v,i)=>`<figure class="${v.rec?'rec':''}" data-i="${i}" tabindex="0"><div class="th"><img src="${v.img}" alt="${esc(v.es[0])}" loading="lazy"></div><figcaption><b>${esc(v.es[0])}${v.rec?'<span class="pill" data-l="es">Recomendada</span><span class="pill" data-l="ua">Рекомендована</span>':''}</b>${bi(v,1,'span')}</figcaption></figure>`).join('');
+document.documentElement.classList.add('js');
+/* scale 1600x900 slides to frame */
+const frames=[...document.querySelectorAll('.frame')];
+const fit=()=>frames.forEach(f=>{f.firstElementChild.style.transform=`scale(${f.clientWidth/1600})`});
+new ResizeObserver(fit).observe(document.getElementById('deck')); fit();
+/* language */
+const setL=l=>{document.documentElement.classList.toggle('ua',l==='ua');document.documentElement.lang=l==='ua'?'uk':'es';document.getElementById('les').classList.toggle('on',l!=='ua');document.getElementById('lua').classList.toggle('on',l==='ua');document.getElementById('les').setAttribute('aria-pressed',l!=='ua');document.getElementById('lua').setAttribute('aria-pressed',l==='ua');hint()};
+document.getElementById('les').onclick=()=>{setL('es');history.replaceState(null,'','#es')};
+document.getElementById('lua').onclick=()=>{setL('ua');history.replaceState(null,'','#ua')};
+const L=()=>document.documentElement.classList.contains('ua')?'ua':'es';
+/* nav */
+let cur=0; const cnt=document.getElementById('cnt');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=frames.indexOf(e.target);cnt.textContent=(cur+1)+' / '+frames.length}}),{threshold:.55});
+frames.forEach(f=>io.observe(f));
+const go=i=>{i=Math.max(0,Math.min(frames.length-1,i));frames[i].scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(document.getElementById('ov').classList.contains('open')){if(e.key==='Escape')closeOv();return}if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+/* animations demo */
+const F=document.getElementById('liveF'); let ai=0;
+function hint(){document.getElementById('hint').textContent=ANIM[ai].h[L()]+(L()==='ua'?' · приклад, у фінальній версії може відрізнятися':' · ejemplo, puede variar en la versión final')}
+document.getElementById('anims').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ai=+b.dataset.i;document.querySelectorAll('#anims button').forEach(x=>x.classList.toggle('on',x===b));F.src='d/index.html?r='+Date.now()+'#'+ANIM[ai].id;hint()});
+/* overlay */
+const ov=document.getElementById('ov'),ovB=document.getElementById('ovB'),ovT=document.getElementById('ovT');
+function openOv(html,t){ovB.innerHTML=html;ovT.textContent=t;ov.classList.add('open');document.getElementById('ovX').focus()}
+function closeOv(){ov.classList.remove('open');ovB.innerHTML=''}
+document.getElementById('ovX').onclick=closeOv;
+document.querySelectorAll('.live-open').forEach(b=>b.onclick=()=>openOv('<iframe src="d/index.html" title="Propuesta 1 en vivo"></iframe>',L()==='ua'?'Пропозиція 1 · жива сторінка':'Propuesta 1 · en vivo'));
+document.getElementById('vs').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const v=VS[+f.dataset.i];v.rec?openOv('<iframe src="d/index.html" title="Propuesta 1 en vivo"></iframe>',v[L()][0]):openOv(`<img src="${v.img}" alt="${esc(v.es[0])}">`,v[L()][0])});
+document.getElementById('vs').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.closest('figure')?.click()});
+setL(location.hash==='#ua'?'ua':'es'); hint();
+}
+</script>
+</body>
+</html>
